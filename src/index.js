@@ -1,2 +1,5 @@
-// greeting.js
-export const greeting = "Hello, Odinite!";
+
+import "./style.css";
+
+const apiKey="675747cb3db0dfb704e6e44bf3b1fdc6";
+const apiUrl=https://api.openweathermap.org/data/2.5/weather?units=metric;
