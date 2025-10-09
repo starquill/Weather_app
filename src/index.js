@@ -17,8 +17,14 @@ const weatherIcon=document.querySelector(".weather-icon");
 console.log(weatherIcon); 
 async function checkweather(city) {
     const response= await fetch(apiUrl+city+`&appid=${apiKey}`);
+
+    if(response.status==404){
+        document.querySelector(".weather").style.display="none";
+        document.querySelector(".error").style.display="block";
+    }
+    else{
     var data=await response.json();
-    console.log(data);
+
 
     document.querySelector(".city").innerHTML=data.name;
     document.querySelector(".temp").innerHTML=Math.round(data.main.temp) + "°C";
@@ -46,6 +52,10 @@ async function checkweather(city) {
     else if(data.weather[0].main == "Snow"){
         weatherIcon.src=snowIcon
     }
+
+    document.querySelector(".weather").style.display="block"
+    document.querySelector(".error").style.display="none";
+}
 }
 
 searchBtn.addEventListener("click",()=>{
